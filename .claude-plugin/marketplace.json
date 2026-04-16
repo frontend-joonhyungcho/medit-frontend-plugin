@@ -1,0 +1,12 @@
+{
+  "name": "medit",
+  "owner": {
+    "name": "Medit Frontend Team"
+  },
+  "plugins": [
+    {
+      "name": "mdf",
+      "source": "./"
+    }
+  ]
+}

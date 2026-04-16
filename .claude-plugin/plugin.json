@@ -1,0 +1,9 @@
+{
+  "name": "mdf",
+  "description": "Medit 프론트엔드 팀 코딩 컨벤션, 워크플로우 스킬, 자동화 훅",
+  "version": "1.0.0",
+  "author": {
+    "name": "Medit Frontend Team"
+  },
+  "skills": "./skills/"
+}
