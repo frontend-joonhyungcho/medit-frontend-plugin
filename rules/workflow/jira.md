@@ -24,12 +24,3 @@ curl -s -u "$JIRA_EMAIL:$JIRA_TOKEN" \
   -H "Accept: application/json" \
   "https://meditcompany.atlassian.net/rest/api/3/issue/COL-{번호}?fields=summary,description,status,issuetype,comment"
 ```
-
-## 워크플로우
-
-1. Jira 이슈 조회하여 요구사항 파악
-2. 브랜치 생성: `standard/COL-{번호}_{키워드}`
-3. 코드 수정
-4. 커밋: `type(scope): COL-{번호} 설명`
-5. PR 생성 (Draft)
-6. QA Guideline 업데이트

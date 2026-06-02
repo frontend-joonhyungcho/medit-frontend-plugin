@@ -116,6 +116,53 @@ color: var(--S700);  // CSS 변수 (가능)
 - 자식 컴포넌트 침투는 `:deep()` — `::v-deep`은 deprecated
 - `:deep()` 남용 금지: 디자인 시스템 컴포넌트의 의도된 API를 먼저 확인
 
+## 전역 SCSS Mixin
+
+module-design-system에서 정의. 빌드 설정에 의해 전역 주입되므로 별도 `@import` 불필요.
+
+### flex
+
+```scss
+@include flex;                          // display: flex
+@include flex(space-between);           // + justify-content
+@include flex(_, center);               // + align-items ('_'는 스킵)
+@include flex(space-between, center);   // + 둘 다
+@include flex(space-between, center) {  // + 추가 속성
+  gap: $Spacing8;
+  flex-wrap: nowrap;
+}
+```
+
+### flex-center
+
+`flex(center, center)`의 단축형. **양방향 중앙 정렬 시 반드시 사용한다.**
+
+```scss
+// Good
+@include flex-center;                   // display: flex; justify-content: center; align-items: center;
+@include flex-center(column);           // + flex-direction: column
+
+// Bad — flex-center로 대체할 것
+@include flex(center, center);
+```
+
+### flex-column / flex-row
+
+```scss
+@include flex-column;                   // display: flex; flex-direction: column;
+@include flex-column(_, center);        // + align-items: center
+@include flex-row(space-between);       // display: flex; flex-direction: row; + justify-content
+```
+
+### 기타 유틸 mixin
+
+| mixin | 용도 | 예시 |
+|-------|------|------|
+| `size($w, $h)` | width + height 동시 지정. 인자 1개면 정사각형 | `@include size(2.4rem)` |
+| `text-ellipsis($w)` | 말줄임 (overflow + ellipsis) | `@include text-ellipsis` |
+| `user-select($v)` | vendor prefix 포함 user-select | `@include user-select(none)` |
+| `vendor($attr, $val)` | 범용 vendor prefix | `@include vendor(transform, unset)` |
+
 ## SCSS 속성 순서
 
 ```scss
